@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>자율주행·소프트웨어 엔지니어</title>
+  <meta name="description" content="CARLA 시뮬레이션, 멀티 Ego 데이터셋, 도심 자율주행 실차 개발 경험을 가진 소프트웨어 엔지니어">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #EEF1F3;
+      --surface: #FFFFFF;
+      --ink: #17212B;
+      --muted: #55616D;
+      --line: #D3D9DE;
+      --lane: #D9A30B;
+      --sensor: #0E7C86;
+      --road: #DDE2E6;
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1B2026;
+        --surface: #232A31;
+        --ink: #E5E9EC;
+        --muted: #9AA6B1;
+        --line: #36404A;
+        --lane: #F0C235;
+        --sensor: #4FB6BF;
+        --road: #2A323A;
+        color-scheme: dark;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-size: 17px;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    a {
+      color: var(--sensor);
+      text-underline-offset: 3px;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--lane);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* 첫 화면 */
+    header.wrap {
+      padding-top: 72px;
+      padding-bottom: 32px;
+    }
+
+    h1 {
+      font-size: clamp(40px, 7vw, 64px);
+      line-height: 1.1;
+      margin: 0 0 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .lede {
+      font-size: 20px;
+      color: var(--muted);
+      margin: 0;
+      max-width: 34em;
+    }
+
+    .links {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      font-weight: 500;
+    }
+
+    .scene {
+      margin: 40px 0 8px;
+      background: var(--road);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .scene canvas {
+      display: block;
+      width: 100%;
+      height: 260px;
+    }
+
+    .caption {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
+
+    /* 본문 */
+    section {
+      padding: 48px 0 8px;
+    }
+
+    h2 {
+      font-size: 26px;
+      margin: 0 0 20px;
+      font-weight: 700;
+      padding-left: 14px;
+      border-left: 4px solid var(--lane);
+      line-height: 1.3;
+    }
+
+    h3 {
+      font-size: 19px;
+      margin: 0 0 4px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 15px;
+      margin: 0 0 10px;
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    ul {
+      margin: 0 0 14px;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    li::marker {
+      color: var(--sensor);
+    }
+
+    .work {
+      padding: 24px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .work:first-of-type {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .work.lead {
+      background: var(--surface);
+      border-radius: 6px;
+      padding: 28px;
+      border-top: 0;
+      margin-bottom: 8px;
+    }
+
+    .role {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--sensor);
+      margin-bottom: 8px;
+    }
+
+    /* 경력: 실제 시간 순서라 세로 선으로 표시 */
+    .timeline {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border-left: 2px solid var(--line);
+    }
+
+    .timeline li {
+      position: relative;
+      padding: 0 0 24px 24px;
+      margin: 0;
+    }
+
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      left: -7px;
+      top: 9px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--sensor);
+    }
+
+    .timeline li.now::before {
+      background: var(--sensor);
+    }
+
+    .years {
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    dl.skills {
+      display: grid;
+      grid-template-columns: 9em 1fr;
+      gap: 10px 20px;
+      margin: 0;
+    }
+
+    dl.skills dt {
+      font-weight: 700;
+    }
+
+    dl.skills dd {
+      margin: 0;
+    }
+
+    footer.wrap {
+      padding-top: 56px;
+      padding-bottom: 72px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    @media (max-width: 560px) {
+      body {
+        font-size: 16px;
+      }
+
+      header.wrap {
+        padding-top: 48px;
+      }
+
+      .scene canvas {
+        height: 200px;
+      }
+
+      .work.lead {
+        padding: 20px;
+      }
+
+      dl.skills {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      dl.skills dd {
+        margin-bottom: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="wrap">
+    <h1>박형빈</h1>
+    <p class="lede">시뮬레이터와 실제 도로 양쪽에서 자율주행을 만들어 온 소프트웨어 엔지니어입니다. CARLA로 여러 대의 차량 데이터를 동기화해 모으고, 실차로 K-City 자율주행 면허를
+      취득하였습니다.</p>
+    <div class="links">
+      <a href=>darkqls@gmail.com</a>
+      <a href="https://github.com/yourname">https://github.com/HyungbinPark88</a>
+      <!-- <a href="#resume">이력 보기</a> -->
+    </div>
+
+    <div class="scene" aria-hidden="true"><canvas id="scene"></canvas></div>
+    <p class="caption">여러 Ego 차량이 같은 순간의 센서 데이터를 함께 기록하는 모습을 단순하게 그린 그림입니다.</p>
+  </header>
+
+  <main class="wrap">
+
+    <section id="work">
+      <h2>대표 작업</h2>
+
+      <article class="work lead">
+        <span class="role">연세대 STL 연구실, 주 업무</span>
+        <h3>CARLA 멀티 Ego 데이터셋 생성과 실지도 시뮬레이션</h3>
+        <p class="meta">CARLA, Python, KITTI, nuScenes</p>
+        <ul>
+          <li>CARLA에서 여러 대의 Ego 차량에 센서를 부착하고, 시간이 맞춰진(동기화된) 센서 데이터를 수집했습니다.</li>
+          <li>수집한 데이터를 KITTI와 nuScenes 두 가지 형식의 데이터셋으로 가공하고, 데이터셋 인터페이스를 개발했습니다.</li>
+          <li>만든 데이터셋은 연구실의 주행 알고리즘 개발에 쓰였습니다.</li>
+          <li>상암, 경찰대 등 실제 지역의 지도를 CARLA에 적용해 주행 시뮬레이션을 돌렸습니다.</li>
+        </ul>
+      </article>
+
+      <article class="work">
+        <span class="role">과학기술정보통신부 과제</span>
+        <h3>자율주행 법규 및 규제 대응 서비스 시나리오 실효성 검증 기술 개발</h3>
+        <p class="meta">2021.04 – 2024.12</p>
+        <p>OpenSCENARIO 기반 법규 검증 시나리오, CARLA 디지털 트윈 환경, 연산 최적화를 위한 End-to-End 기술을 연구한 과제입니다.</p>
+        <ul>
+          <li>팀장으로 과제 전반을 추진하고 협력업체와 조율했습니다.</li>
+          <li>CARLA 시뮬레이터 환경 구성과 디지털 트윈용 지도 제작을 관리했습니다.</li>
+          <li>End-to-End 방식과 SFF(Safety Force Field) 주행 안전 프레임워크 등으로 여러 자율주행 차량 모델을 만들고, 주행 데이터를 수집·분석했습니다.</li>
+        </ul>
+      </article>
+
+      <article class="work">
+        <span class="role">과학기술정보통신부 과제</span>
+        <h3>복합 자율 모빌리티 안전성 향상을 위한 디지털 혁신요소기술 개발</h3>
+        <p class="meta">2025.04 – 현재</p>
+        <p>멀티 모빌리티 센서 융합으로 장면 이해(scene understanding)와 점유 예측(occupancy prediction)을 연구하는 과제입니다. 이 과제에서 위의 멀티 Ego 데이터셋
+          수집·가공과 인터페이스 개발을 맡고 있습니다.</p>
+      </article>
+
+      <article class="work">
+        <span class="role">연세대 STL 연구실</span>
+        <h3>도심 자율주행 차량 2대 개발</h3>
+        <p class="meta">LiDAR, GPS, 조향·감가속 장치</p>
+        <ul>
+          <li>LiDAR 기반 장애물 인식과 GPS, 조향·감가속 장치 통합을 맡았습니다.</li>
+          <li>화성 K-City 주행으로 자율주행 면허를 취득했습니다.</li>
+          <li>시흥 생명공원과 서울 상암동에서 자율주행 공개 시연을 했습니다.</li>
+        </ul>
+      </article>
+
+      <article class="work">
+        <span class="role">단독 개발</span>
+        <h3>알려주마 지역정치인</h3>
+        <p class="meta">JavaScript, D3.js, Supabase, Vercel, GitHub Actions</p>
+        <p>서울·인천의 시의원, 구청장, 구의원 정보를 지도와 의원별 의정활동 게시판으로 보여 주는 웹 서비스입니다. 설계부터 운영까지 혼자 만들었습니다.</p>
+        <ul>
+          <li>의정활동 자동 수집기를 만들어 서울 약 2만 건, 인천 약 3천 건을 모았습니다. 이전 임기 내역까지 채웠습니다.</li>
+          <li>GitHub Actions로 매일 새벽 새 기록을 자동 수집합니다.</li>
+          <li>카드뉴스, 카카오톡 공유 미리보기, 동 이름 검색, 깨진 사진 자동 점검 기능을 넣었습니다.</li>
+        </ul>
+        <p><a href="https://illletyouknow.vercel.app">사이트 열어 보기</a></p>
+      </article>
+    </section>
+
+    <section id="resume">
+      <h2>경력</h2>
+      <ul class="timeline">
+        <li class="now">
+          <h3>연세대학교 STL 연구실, 선임연구원</h3>
+          <span class="years">2019 – 현재</span>
+          <p>CARLA 시뮬레이션과 데이터셋 생성, 자율주행 실차 개발, 연구과제 팀장, 웹 서비스 개발.</p>
+        </li>
+        <li>
+          <h3>도구공간, SW 엔지니어</h3>
+          <span class="years">2017 – 2018</span>
+          <p>ROS로 센서 데이터 병합과 인터페이스 개발(C, C++), Android 앱으로 로봇 모니터링 인터페이스 개발.</p>
+        </li>
+        <li>
+          <h3>KOVI, SW 유지보수</h3>
+          <span class="years">2013 – 2015</span>
+          <p>3D 디자인 소프트웨어 개발 및 유지보수.</p>
+          <p>Unity3D를 이용한 공간 관리 SW 개발.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="skills">
+      <h2>기술</h2>
+      <dl class="skills">
+        <dt>언어</dt>
+        <dd>C, C++, Python, JavaScript, Java/Kotlin</dd>
+        <dt>자율주행·로봇</dt>
+        <dd>CARLA, ROS, OpenSCENARIO, LiDAR, GPS, KITTI·nuScenes 데이터 형식</dd>
+        <dt>웹·데이터</dt>
+        <dd>HTML/CSS, D3.js, Supabase, Vercel, GitHub Actions</dd>
+        <dt>모바일</dt>
+        <dd>Android</dd>
+      </dl>
+    </section>
+
+    <section id="pub">
+      <h2>출판과 학력</h2>
+      <p><strong>Hardware Accelerators for Autonomous Vehicles</strong><br>
+        J. Jhung, H. Suk, H. Park, S. Kim. <em>Artificial Intelligence and Hardware Accelerators</em>, Springer,
+        2023.<br>
+        <a href="https://doi.org/10.1007/978-3-031-22170-5_9">DOI 10.1007/978-3-031-22170-5_9</a>
+      </p>
+      <p>안양대학교 정보통신공학과 학사, 2014년 졸업</p>
+    </section>
+
+  </main>
+
+  <footer class="wrap">
+    <p>연락은 <a href="mailto:your@email.com">your@email.com</a>으로 주세요.</p>
+  </footer>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('scene');
+      const ctx = canvas.getContext('2d');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let W, H, dpr, colors;
+
+      function readColors() {
+        const s = getComputedStyle(document.documentElement);
+        colors = {
+          road: s.getPropertyValue('--road').trim(),
+          bg: s.getPropertyValue('--bg').trim(),
+          lane: s.getPropertyValue('--lane').trim(),
+          sensor: s.getPropertyValue('--sensor').trim(),
+          ink: s.getPropertyValue('--ink').trim(),
+          line: s.getPropertyValue('--line').trim()
+        };
+      }
+
+      function resize() {
+        dpr = window.devicePixelRatio || 1;
+        W = canvas.clientWidth; H = canvas.clientHeight;
+        canvas.width = W * dpr; canvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      // 차로: 가로 2개, 세로 2개
+      function lanes() {
+        return {
+          rows: [H * 0.33, H * 0.7],
+          cols: [W * 0.28, W * 0.7]
+        };
+      }
+
+      const cars = [
+        { axis: 'h', idx: 0, t: 0.1, speed: 0.045, dir: 1 },
+        { axis: 'h', idx: 1, t: 0.65, speed: 0.035, dir: -1 },
+        { axis: 'v', idx: 0, t: 0.2, speed: 0.05, dir: 1 },
+        { axis: 'v', idx: 1, t: 0.8, speed: 0.04, dir: -1 }
+      ];
+
+      function carPos(c, L) {
+        const off = 9 * c.dir;
+        if (c.axis === 'h') return { x: c.t * (W + 80) - 40, y: L.rows[c.idx] + off, a: c.dir > 0 ? 0 : Math.PI };
+        return { x: L.cols[c.idx] - off, y: c.t * (H + 80) - 40, a: c.dir > 0 ? Math.PI / 2 : -Math.PI / 2 };
+      }
+
+      function drawRoads(L) {
+        ctx.fillStyle = colors.road; ctx.fillRect(0, 0, W, H);
+        // 블록(건물 자리)
+        ctx.fillStyle = colors.bg;
+        const xs = [0, L.cols[0] - 26, L.cols[0] + 26, L.cols[1] - 26, L.cols[1] + 26, W];
+        const ys = [0, L.rows[0] - 26, L.rows[0] + 26, L.rows[1] - 26, L.rows[1] + 26, H];
+        for (let i = 0; i < 6; i += 2) for (let j = 0; j < 6; j += 2) {
+          ctx.fillRect(xs[i] + 8, ys[j] + 8, xs[i + 1] - xs[i] - 16, ys[j + 1] - ys[j] - 16);
+        }
+        // 중앙선
+        ctx.strokeStyle = colors.lane; ctx.lineWidth = 2; ctx.setLineDash([14, 12]);
+        L.rows.forEach(y => { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); });
+        L.cols.forEach(x => { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); });
+        ctx.setLineDash([]);
+      }
+
+      function draw(time) {
+        const L = lanes();
+        drawRoads(L);
+        const sweep = time / 600;
+        const period = 1600;
+        const sinceSync = time % period;
+        const flash = Math.max(0, 1 - sinceSync / 450);
+
+        cars.forEach(c => {
+          const p = carPos(c, L);
+          // 센서 범위
+          ctx.strokeStyle = colors.sensor; ctx.globalAlpha = 0.25 + 0.5 * flash; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 46, 0, Math.PI * 2); ctx.stroke();
+          // LiDAR 회전
+          ctx.globalAlpha = 0.18;
+          ctx.fillStyle = colors.sensor;
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.arc(p.x, p.y, 46, sweep, sweep + 0.7); ctx.closePath(); ctx.fill();
+          ctx.globalAlpha = 1;
+          // 차체
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a);
+          ctx.fillStyle = colors.ink;
+          ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-11, -6, 22, 12, 3) : ctx.rect(-11, -6, 22, 12); ctx.fill();
+          ctx.fillStyle = colors.sensor; ctx.fillRect(4, -4, 4, 8);
+          ctx.restore();
+        });
+      }
+
+      let last = null;
+      function frame(now) {
+        if (last === null) last = now;
+        const dt = Math.min(0.05, (now - last) / 1000); last = now;
+        cars.forEach(c => {
+          c.t += c.speed * dt * c.dir;
+          if (c.t > 1) c.t = 0; if (c.t < 0) c.t = 1;
+        });
+        draw(now);
+        requestAnimationFrame(frame);
+      }
+
+      readColors(); resize();
+      window.addEventListener('resize', () => { resize(); if (reduce) draw(0); });
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readColors(); if (reduce) draw(0); });
+      if (reduce) draw(0); else requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+
+</html>
