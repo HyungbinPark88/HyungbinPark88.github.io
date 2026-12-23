@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>박형빈 | 자율주행·소프트웨어 엔지니어</title>
-<meta name="description" content="CARLA 시뮬레이션, 멀티 Ego 데이터셋, 도심 자율주행 실차 개발 경험을 가진 소프트웨어 엔지니어 박형빈의 포트폴리오">
+<title>박형빈 | 자율주행 시뮬레이션·데이터셋 엔지니어</title>
+<meta name="description" content="자율주행 시뮬레이션·디지털 트윈, 실차 통합·검증, 대규모 데이터셋 엔지니어 박형빈의 포트폴리오">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -63,6 +63,14 @@
   /* 첫 화면 */
   header.wrap { padding-top: 40px; padding-bottom: 32px; }
   h1 { font-size: clamp(40px, 7vw, 64px); line-height: 1.1; margin: 0 0 16px; font-weight: 700; letter-spacing: -0.02em; }
+  .tagline { font-size: 16px; font-weight: 500; color: var(--sensor); margin: 0 0 14px; }
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+    margin: 8px 0 18px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden;
+  }
+  .stats > div { background: var(--surface); padding: 16px 18px; }
+  .stats dt { font-size: 22px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .stats dd { margin: 4px 0 0; font-size: 14px; color: var(--muted); line-height: 1.4; }
   .lede { font-size: 20px; color: var(--muted); margin: 0; max-width: 34em; }
   .links { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 500; }
 
@@ -117,6 +125,8 @@
     body { font-size: 16px; }
     header.wrap { padding-top: 28px; }
     .work.lead { padding: 20px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stats dt { font-size: 20px; }
     dl.skills { grid-template-columns: 1fr; gap: 2px; }
     dl.skills dd { margin-bottom: 12px; }
   }
@@ -132,11 +142,13 @@
 
 <header class="wrap">
   <h1><span class="ko">박형빈</span><span class="en">Hyungbin Park</span></h1>
-  <p class="lede ko">시뮬레이터와 실제 도로 양쪽에서 자율주행을 만들어 온 소프트웨어 엔지니어입니다. CARLA로 여러 대의 차량 데이터를 동기화해 모으고, 실차로 K-City 자율주행 면허를 땄습니다.</p>
-  <p class="lede en">A software engineer who has built autonomous driving both in simulation and on real roads. I collect synchronized data from multiple vehicles in CARLA, and earned an autonomous driving license at K-City with a real vehicle.</p>
+  <p class="tagline ko">자율주행 시뮬레이션·디지털 트윈 · 실차 통합/검증(V&amp;V) · 대규모 데이터셋 엔지니어</p>
+  <p class="tagline en">Autonomous driving simulation &amp; digital twin · Real-vehicle integration &amp; V&amp;V · Large-scale datasets</p>
+  <p class="lede ko">약 12년 경력의 소프트웨어 엔지니어입니다. CARLA로 여러 Ego의 동기화된 데이터셋을 KITTI·nuScenes 형식으로 만들고, 도심 자율주행 실차 2대를 통합해 국토교통부 자율주행 임시운행허가를 받았습니다.</p>
+  <p class="lede en">A software engineer with about 12 years of experience. I build synchronized multi-ego datasets in KITTI and nuScenes formats with CARLA, and integrated two urban autonomous vehicles that received Korean government permits for autonomous driving on public roads.</p>
   <div class="links">
-    <a href="mailto:your@email.com"><span class="ko">이메일 보내기</span><span class="en">Email me</span></a>
-    <a href="https://github.com/yourname">GitHub</a>
+    <a href="mailto:darkqls@gmail.com"><span class="ko">이메일 보내기</span><span class="en">Email me</span></a>
+    <a href="https://github.com/HyungbinPark88">GitHub</a>
     <a href="#resume"><span class="ko">이력 보기</span><span class="en">Experience</span></a>
   </div>
 
@@ -156,20 +168,22 @@
     <article class="work lead">
       <span class="role ko">연세대 STL 연구실, 주 업무</span>
       <span class="role en">Yonsei University STL, main role</span>
-      <h3 class="ko">CARLA 멀티 Ego 데이터셋 생성과 실지도 시뮬레이션</h3>
-      <h3 class="en">Multi-ego datasets and real-map simulation in CARLA</h3>
-      <p class="meta">CARLA, Python, KITTI, nuScenes</p>
+      <h3 class="ko">CARLA 멀티 Ego 데이터셋 생성과 디지털 트윈 시뮬레이션</h3>
+      <h3 class="en">Multi-ego datasets and digital twin simulation in CARLA</h3>
+      <p class="meta">CARLA, Python, KITTI, nuScenes, Ubuntu, GPU</p>
       <ul class="ko">
-        <li>CARLA에서 여러 대의 Ego 차량에 센서를 부착하고, 시간이 맞춰진(동기화된) 센서 데이터를 수집했습니다.</li>
-        <li>수집한 데이터를 KITTI와 nuScenes 두 가지 형식의 데이터셋으로 가공하고, 데이터셋 인터페이스를 개발했습니다.</li>
-        <li>만든 데이터셋은 연구실의 주행 알고리즘 개발에 쓰였습니다.</li>
-        <li>상암, 경찰대 등 실제 지역의 지도를 CARLA에 적용해 주행 시뮬레이션을 돌렸습니다.</li>
+        <li>CARLA에서 여러 Ego에 센서를 부착하고, 같은 순간으로 맞춘(동기화된) 센서 데이터를 수집했습니다.</li>
+        <li>수집한 데이터를 KITTI와 nuScenes 두 형식의 데이터셋으로 가공하고, 데이터셋 인터페이스를 개발했습니다.</li>
+        <li>만든 데이터셋은 주행 알고리즘 개발에 쓰였습니다.</li>
+        <li>상암, 경찰대 등 실제 지역의 지도를 CARLA에 적용해 주행 시뮬레이션을 수행했습니다.</li>
+        <li>시뮬레이션 환경 안에서 센서 캘리브레이션을 하고, 학습 모델과 시뮬레이션을 돌리는 Ubuntu GPU 환경을 직접 구성했습니다.</li>
       </ul>
       <ul class="en">
-        <li>Mounted sensors on multiple ego vehicles in CARLA and collected time-synchronized sensor data.</li>
+        <li>Mounted sensors on multiple egos in CARLA and collected time-synchronized sensor data.</li>
         <li>Processed the data into two datasets in KITTI and nuScenes formats, and built the dataset interface.</li>
-        <li>The datasets were used to develop the lab’s driving algorithms.</li>
+        <li>The datasets were used to develop driving algorithms.</li>
         <li>Ran driving simulations on maps of real areas, including Sangam and the Korean National Police University.</li>
+        <li>Calibrated sensors inside the simulation, and set up the Ubuntu GPU environments for training models and running simulations.</li>
       </ul>
     </article>
 
@@ -179,17 +193,25 @@
       <h3 class="ko">자율주행 법규 및 규제 대응 서비스 시나리오 실효성 검증 기술 개발</h3>
       <h3 class="en">Verifying the effectiveness of service scenarios for autonomous driving laws and regulations</h3>
       <p class="meta">2021.04 – 2024.12</p>
+      <dl class="stats">
+        <div><dt>1–2TB+</dt><dd><span class="ko">데이터셋 누적 규모</span><span class="en">datasets generated</span></dd></div>
+        <div><dt><span class="ko">수십만</span><span class="en">100Ks</span></dt><dd><span class="ko">동기화 프레임</span><span class="en">of synced frames</span></dd></div>
+        <div><dt><span class="ko">2건</span><span class="en">2</span></dt><dd><span class="ko">자율주행 임시운행허가</span><span class="en">AV road permits</span></dd></div>
+        <div><dt><span class="ko">4–5개사</span><span class="en">4–5</span></dt><dd><span class="ko">협력기관 조율 (팀장)</span><span class="en">partners coordinated as lead</span></dd></div>
+      </dl>
       <p class="ko">OpenSCENARIO 기반 법규 검증 시나리오, CARLA 디지털 트윈 환경, 연산 최적화를 위한 End-to-End 기술을 연구한 과제입니다.</p>
       <p class="en">A research project on OpenSCENARIO-based regulation test scenarios, a CARLA digital twin environment, and end-to-end techniques for computational efficiency.</p>
       <ul class="ko">
-        <li>팀장으로 과제 전반을 추진하고 협력업체와 조율했습니다.</li>
+        <li>팀장으로 과제 전반을 총괄하며 협력업체와 참여기관 4~5개사를 조율하고 일정을 추진했습니다.</li>
         <li>CARLA 시뮬레이터 환경 구성과 디지털 트윈용 지도 제작을 관리했습니다.</li>
-        <li>End-to-End 방식과 SFF(Safety Force Field) 주행 안전 프레임워크 등으로 여러 자율주행 차량 모델을 만들고, 주행 데이터를 수집·분석했습니다.</li>
+        <li>누적 1~2TB 이상, 수십만 프레임, 누적 주행시간 2~3개월 이상 규모의 주행 데이터를 확보했습니다.</li>
+        <li>End-to-End 방식과 SFF(Safety Force Field) 주행 안전 프레임워크 등으로 자율주행 차량 모델을 만들고, 주행 데이터를 수집·분석했습니다.</li>
       </ul>
       <ul class="en">
-        <li>Led the project overall and coordinated with partner companies.</li>
+        <li>Led the project overall, coordinating 4–5 partner companies and institutions and driving the schedule.</li>
         <li>Managed the CARLA simulator setup and map building for the digital twin.</li>
-        <li>Built several autonomous vehicle models using end-to-end methods and the SFF (Safety Force Field) driving safety framework, and collected and analyzed driving data.</li>
+        <li>Built up over 1–2 TB of driving data, hundreds of thousands of frames and more than 2–3 months of cumulative driving time.</li>
+        <li>Built autonomous vehicle models using end-to-end methods and the SFF (Safety Force Field) driving safety framework, and collected and analyzed driving data.</li>
       </ul>
     </article>
 
@@ -206,24 +228,24 @@
     <article class="work">
       <span class="role ko">연세대 STL 연구실</span>
       <span class="role en">Yonsei University STL</span>
-      <h3 class="ko">도심 자율주행 차량 2대 개발</h3>
-      <h3 class="en">Two urban autonomous vehicles</h3>
-      <p class="meta"><span class="ko">LiDAR, GPS, 조향·감가속 장치</span><span class="en">LiDAR, GPS, steering and throttle/brake actuators</span></p>
+      <h3 class="ko">도심 자율주행 실차 2대 개발·통합</h3>
+      <h3 class="en">Two urban autonomous vehicles, built and integrated</h3>
+      <p class="meta"><span class="ko">LiDAR, GPS, CAN, 조향·감가속 장치</span><span class="en">LiDAR, GPS, CAN, steering and throttle/brake actuators</span></p>
       <ul class="ko">
-        <li>LiDAR 기반 장애물 인식과 GPS, 조향·감가속 장치 통합을 맡았습니다.</li>
-        <li>화성 K-City 주행으로 자율주행 면허를 취득했습니다.</li>
-        <li>시흥 생명공원과 서울 상암동에서 자율주행 공개 시연을 했습니다.</li>
+        <li>LiDAR 장애물 인식, GPS, 조향·감가속 장치를 통합하고 실차 CAN 데이터를 처리·분석했습니다.</li>
+        <li>화성 K-City 주행으로 국토교통부 자율주행 임시운행허가 2건을 받았습니다.</li>
+        <li>시흥 생명공원과 서울 상암동에서 공개 시연을 2회 했습니다. 일반 시민이 직접 타는 시승과 지정 코스 완주로 진행했습니다.</li>
       </ul>
       <ul class="en">
-        <li>Worked on LiDAR-based obstacle detection and integrating GPS with the steering and throttle/brake actuators.</li>
-        <li>Earned an autonomous driving license by driving at K-City in Hwaseong.</li>
-        <li>Gave public autonomous driving demos at Siheung Life Park and Sangam-dong, Seoul.</li>
+        <li>Integrated LiDAR obstacle detection, GPS and the steering and throttle/brake actuators, and processed and analyzed the vehicle’s CAN data.</li>
+        <li>Received two autonomous driving permits from Korea’s Ministry of Land, Infrastructure and Transport after driving at K-City in Hwaseong.</li>
+        <li>Gave two public demos, at Siheung Life Park and Sangam-dong, Seoul, with public ride-alongs and full runs of a set course.</li>
       </ul>
     </article>
 
     <article class="work">
-      <span class="role ko">단독 개발</span>
-      <span class="role en">Solo project</span>
+      <span class="role ko">개인 프로젝트, 단독 개발</span>
+      <span class="role en">Personal project, solo</span>
       <h3 class="ko">알려주마 지역정치인</h3>
       <h3 class="en">Allyeojuma: local politician tracker</h3>
       <p class="meta">JavaScript, D3.js, Supabase, Vercel, GitHub Actions</p>
@@ -232,12 +254,10 @@
       <ul class="ko">
         <li>의정활동 자동 수집기를 만들어 서울 약 2만 건, 인천 약 3천 건을 모았습니다. 이전 임기 내역까지 채웠습니다.</li>
         <li>GitHub Actions로 매일 새벽 새 기록을 자동 수집합니다.</li>
-        <li>카드뉴스, 카카오톡 공유 미리보기, 동 이름 검색, 깨진 사진 자동 점검 기능을 넣었습니다.</li>
       </ul>
       <ul class="en">
         <li>Built a collector that gathered about 20,000 records for Seoul and 3,000 for Incheon, including previous terms.</li>
         <li>New records are collected automatically every morning with GitHub Actions.</li>
-        <li>Added card news, KakaoTalk share previews, neighborhood search, and automatic broken-photo checks.</li>
       </ul>
       <p><a href="https://illletyouknow.vercel.app"><span class="ko">사이트 열어 보기</span><span class="en">Visit the site</span></a></p>
     </article>
@@ -250,8 +270,8 @@
         <h3 class="ko">연세대학교 STL 연구실, 선임연구원</h3>
         <h3 class="en">Senior Researcher, Seamless Transportation Lab, Yonsei University</h3>
         <span class="years"><span class="ko">2019 – 현재</span><span class="en">2019 – present</span></span>
-        <p class="ko">CARLA 시뮬레이션과 데이터셋 생성, 자율주행 실차 개발, 연구과제 팀장, 웹 서비스 개발.</p>
-        <p class="en">CARLA simulation and dataset generation, real-vehicle autonomous driving, research project lead, web service development.</p>
+        <p class="ko">자율주행 시스템·시뮬레이션 개발. CARLA 데이터셋 생성과 디지털 트윈, 실차 통합, 연구과제 팀장.</p>
+        <p class="en">Autonomous driving systems and simulation. CARLA dataset generation and digital twins, real-vehicle integration, research project lead.</p>
       </li>
       <li>
         <h3 class="ko">도구공간, SW 엔지니어</h3>
@@ -261,11 +281,11 @@
         <p class="en">Sensor data fusion and interfaces with ROS (C, C++), and an Android app for robot monitoring.</p>
       </li>
       <li>
-        <h3 class="ko">KOVI, SW 유지보수</h3>
-        <h3 class="en">Software Maintenance, KOVI</h3>
+        <h3 class="ko">KOVI, SW 개발·유지보수</h3>
+        <h3 class="en">Software Developer, KOVI</h3>
         <span class="years">2013 – 2015</span>
-        <p class="ko">3D 디자인 소프트웨어 유지보수.</p>
-        <p class="en">Maintenance of 3D design software.</p>
+        <p class="ko">3D 디자인 소프트웨어 개발·유지보수, Unity 3D 기반 공간 활용·관리 소프트웨어 개발.</p>
+        <p class="en">Developed and maintained 3D design software, and built space planning and management software with Unity 3D.</p>
       </li>
     </ul>
   </section>
@@ -274,9 +294,9 @@
     <h2><span class="ko">기술</span><span class="en">Skills</span></h2>
     <dl class="skills">
       <dt><span class="ko">언어</span><span class="en">Languages</span></dt><dd>C, C++, Python, JavaScript, Java/Kotlin</dd>
-      <dt><span class="ko">자율주행·로봇</span><span class="en">Autonomy &amp; robotics</span></dt><dd>CARLA, ROS, OpenSCENARIO, LiDAR, GPS, <span class="ko">KITTI·nuScenes 데이터 형식</span><span class="en">KITTI and nuScenes formats</span></dd>
-      <dt><span class="ko">웹·데이터</span><span class="en">Web &amp; data</span></dt><dd>HTML/CSS, D3.js, Supabase, Vercel, GitHub Actions</dd>
-      <dt><span class="ko">모바일</span><span class="en">Mobile</span></dt><dd>Android</dd>
+      <dt><span class="ko">자율주행·센서</span><span class="en">Autonomy &amp; sensors</span></dt><dd>CARLA, OpenSCENARIO, ROS, LiDAR, GPS, <span class="ko">CAN 데이터 처리, 센서 캘리브레이션(시뮬레이션), KITTI·nuScenes 데이터 형식</span><span class="en">CAN data processing, sensor calibration (in simulation), KITTI and nuScenes formats</span></dd>
+      <dt><span class="ko">환경·인프라</span><span class="en">Infrastructure</span></dt><dd>Ubuntu (Linux), <span class="ko">GPU 연산 환경 구성</span><span class="en">GPU compute setup</span>, GitHub Actions, Supabase, Vercel</dd>
+      <dt><span class="ko">웹·모바일</span><span class="en">Web &amp; mobile</span></dt><dd>HTML/CSS, D3.js, Android, Unity 3D</dd>
     </dl>
   </section>
 
@@ -292,15 +312,15 @@
 </main>
 
 <footer class="wrap">
-  <p class="ko">연락은 <a href="mailto:your@email.com">your@email.com</a>으로 주세요.</p>
-  <p class="en">Reach me at <a href="mailto:your@email.com">your@email.com</a>.</p>
+  <p class="ko">연락은 <a href="mailto:darkqls@gmail.com">darkqls@gmail.com</a>으로 주세요.</p>
+  <p class="en">Reach me at <a href="mailto:darkqls@gmail.com">darkqls@gmail.com</a>.</p>
 </footer>
 
 <script>
 (function () {
   const root = document.documentElement;
   const btn = document.getElementById('langToggle');
-  const titles = { ko: '박형빈 | 자율주행·소프트웨어 엔지니어', en: 'Hyungbin Park | Autonomous Driving & Software Engineer' };
+  const titles = { ko: '박형빈 | 자율주행 시뮬레이션·데이터셋 엔지니어', en: 'Hyungbin Park | Autonomous Driving Simulation & Dataset Engineer' };
   function setLang(lang) {
     root.dataset.lang = lang;
     root.lang = lang;
